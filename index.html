@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Labeling Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <span class="eyebrow">Dataset review</span>
+      <h1>Data Labeling Studio</h1>
+    </div>
+    <div class="header-actions">
+      <button id="skipBtn">Skip</button>
+      <button id="saveBtn" class="primary">Save label</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="queue">
+      <h2>Queue</h2>
+      <div id="queueList"></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="sample-card">
+        <div class="sample-meta">
+          <span id="sampleId">sample-001</span>
+          <span id="sourceTag">support</span>
+        </div>
+        <p id="sampleText"></p>
+      </div>
+
+      <section class="labels">
+        <h2>Choose label</h2>
+        <div class="label-grid">
+          <button class="label-btn" data-label="billing">Billing</button>
+          <button class="label-btn" data-label="technical">Technical</button>
+          <button class="label-btn" data-label="account">Account</button>
+          <button class="label-btn" data-label="delivery">Delivery</button>
+        </div>
+      </section>
+
+      <section class="review">
+        <label>
+          Confidence <span id="confidenceText">80%</span>
+          <input id="confidence" type="range" min="0" max="100" value="80">
+        </label>
+        <label>
+          Reviewer notes
+          <textarea id="notes" rows="4" placeholder="Optional note about the label decision"></textarea>
+        </label>
+      </section>
+    </section>
+
+    <aside class="summary">
+      <h2>Progress</h2>
+      <div class="progress-ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50"></circle>
+          <circle id="progressCircle" cx="60" cy="60" r="50"></circle>
+        </svg>
+        <strong id="progressText">0%</strong>
+      </div>
+      <div class="stats">
+        <span>Labeled <strong id="doneCount">0</strong></span>
+        <span>Remaining <strong id="remainingCount">5</strong></span>
+      </div>
+      <h3>Activity</h3>
+      <div id="activityLog" class="activity"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
